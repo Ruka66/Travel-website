@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Terra & Tide</title>
+<meta name="description" content="Terra & Tide is a small studio of trip designers building slow, local-led journeys since 2014. Meet the people behind the itineraries.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#16302E; --cream:#F6F1E7; --sand:#E4D8BE; --terracotta:#C1602E; --gold:#B8923B; --charcoal:#2B2723;
+    --line: rgba(43,39,35,0.16); --line-light: rgba(246,241,231,0.25);
+    --display: 'Fraunces', serif; --body: 'Inter', sans-serif; --mono: 'Space Mono', monospace;
+    --max: 1280px;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ background:var(--cream); color:var(--charcoal); font-family:var(--body); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  img{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 40px; }
+
+  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--terracotta); display:flex; align-items:center; gap:10px; }
+  .eyebrow::before{ content:''; width:18px; height:1px; background:var(--terracotta); display:inline-block; }
+  h1,h2,h3{ font-family:var(--display); font-weight:500; line-height:1.08; color:var(--ink); }
+
+  .btn{ display:inline-flex; align-items:center; gap:10px; font-family:var(--body); font-weight:600; font-size:14px; letter-spacing:0.02em;
+    padding:14px 26px; border-radius:2px; border:1px solid transparent; cursor:pointer;
+    transition:transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease; }
+  .btn-solid{ background:var(--terracotta); color:var(--cream); }
+  .btn-solid:hover{ background:#a34f24; transform:translateY(-2px); }
+  .btn-outline{ border-color:var(--line); color:inherit; }
+  .btn-outline:hover{ border-color:var(--ink); transform:translateY(-2px); }
+
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  /* ---------- Header ---------- */
+  header{ position:fixed; top:0; left:0; right:0; z-index:100; padding:16px 0; border-bottom:1px solid var(--line);
+    background:rgba(246,241,231,0.92); backdrop-filter:blur(8px); }
+  header .wrap{ display:flex; align-items:center; justify-content:space-between; }
+  .logo{ font-family:var(--display); font-size:21px; font-weight:600; color:var(--ink); }
+  .logo span{ color:var(--terracotta); font-style:italic; }
+  nav ul{ display:flex; gap:32px; }
+  nav a{ font-size:14px; font-weight:500; color:var(--charcoal); position:relative; padding-bottom:4px; }
+  nav a::after{ content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:currentColor; transition:width .3s ease; }
+  nav a:hover::after, nav a.active::after{ width:100%; }
+  nav a.active{ color:var(--terracotta); }
+  .nav-right{ display:flex; align-items:center; gap:22px; }
+  .menu-toggle{ display:none; background:none; border:none; cursor:pointer; padding:4px; }
+  .menu-toggle span{ display:block; width:24px; height:1px; background:var(--ink); margin:6px 0; }
+
+  /* ---------- Page hero ---------- */
+  .page-hero{ padding:160px 0 70px; border-bottom:1px solid var(--line); }
+  .page-hero .eyebrow{ margin-bottom:18px; }
+  .page-hero h1{ font-size:clamp(38px,5.6vw,64px); max-width:760px; }
+  .page-hero p{ max-width:540px; margin-top:20px; font-size:17px; color:#46423c; }
+
+  /* ---------- Section shells ---------- */
+  section{ padding:96px 0; position:relative; }
+  .section-head{ margin-bottom:48px; max-width:640px; }
+  .section-head h2{ font-size:clamp(28px,3.6vw,42px); margin-top:14px; }
+
+  /* ---------- Origin story ---------- */
+  .story-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:center; }
+  .story-photo{ aspect-ratio:4/5; overflow:hidden; border-radius:2px; }
+  .story-photo img{ width:100%; height:100%; object-fit:cover; }
+  .story-copy p{ font-size:16px; color:#46423c; margin-top:18px; }
+  .story-copy p.lede{ font-family:var(--display); font-style:italic; font-size:24px; color:var(--ink); margin-top:0; line-height:1.4; }
+  .signature{ margin-top:30px; font-family:var(--display); font-style:italic; font-size:22px; color:var(--terracotta); }
+  .signature span{ display:block; font-family:var(--mono); font-style:normal; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#8a8479; margin-top:6px; }
+
+  /* ---------- Values ---------- */
+  .values{ background:var(--ink); color:var(--cream); }
+  .values .eyebrow{ color:var(--gold); }
+  .values .eyebrow::before{ background:var(--gold); }
+  .values .section-head h2{ color:var(--cream); }
+  .value-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:0; border-top:1px solid var(--line-light); }
+  .value-card{ padding:32px 26px; border-right:1px solid var(--line-light); }
+  .value-card:last-child{ border-right:none; }
+  .value-card .mark{ font-family:var(--mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--sand); margin-bottom:18px; display:block; }
+  .value-card h3{ color:var(--cream); font-size:19px; margin-bottom:10px; }
+  .value-card p{ font-size:14px; color:rgba(246,241,231,0.72); }
+
+  /* ---------- Stats strip ---------- */
+  .stats-strip{ display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .stat-block{ padding:38px 26px; border-right:1px solid var(--line); }
+  .stat-block:last-child{ border-right:none; }
+  .stat-block .num{ font-family:var(--display); font-size:40px; color:var(--ink); }
+  .stat-block .label{ font-family:var(--mono); font-size:11.5px; letter-spacing:0.04em; text-transform:uppercase; color:#5b5650; margin-top:8px; }
+
+  /* ---------- Team ---------- */
+  .team-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:30px; }
+  .team-photo{ aspect-ratio:4/5; overflow:hidden; border-radius:2px; }
+  .team-photo img{ width:100%; height:100%; object-fit:cover; filter:grayscale(0.15); transition:transform .6s ease; }
+  .team-card:hover .team-photo img{ transform:scale(1.05); }
+  .team-card .name{ margin-top:16px; font-family:var(--display); font-size:19px; color:var(--ink); }
+  .team-card .role{ font-family:var(--mono); font-size:11.5px; letter-spacing:0.04em; text-transform:uppercase; color:var(--terracotta); margin-top:4px; }
+
+  /* ---------- CTA band ---------- */
+  .cta-band{ background:var(--terracotta); color:var(--cream); }
+  .cta-grid{ display:flex; justify-content:space-between; align-items:center; gap:40px; flex-wrap:wrap; }
+  .cta-grid h2{ color:var(--cream); font-size:clamp(28px,3.6vw,44px); max-width:540px; }
+  .cta-form{ display:flex; max-width:420px; width:100%; border-bottom:1px solid rgba(246,241,231,0.6); }
+  .cta-form input{ flex:1; background:none; border:none; outline:none; color:var(--cream); font-family:var(--body); font-size:15px; padding:14px 4px; }
+  .cta-form input::placeholder{ color:rgba(246,241,231,0.65); }
+  .cta-form button{ background:none; border:none; color:var(--cream); font-family:var(--mono); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; padding:14px 4px; }
+
+  /* ---------- Footer ---------- */
+  footer{ background:var(--ink); color:rgba(246,241,231,0.78); padding:90px 0 30px; }
+  .foot-grid{ display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:50px; padding-bottom:60px; border-bottom:1px solid var(--line-light); }
+  .foot-brand .logo{ color:var(--cream); margin-bottom:18px; display:inline-block; }
+  .foot-brand p{ max-width:280px; font-size:14px; }
+  footer h4{ font-family:var(--mono); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--sand); margin-bottom:20px; }
+  footer ul li{ margin-bottom:11px; font-size:14px; }
+  footer ul li a:hover{ color:var(--cream); }
+  .foot-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:26px; font-family:var(--mono); font-size:11.5px; color:rgba(246,241,231,0.5); flex-wrap:wrap; gap:14px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px){
+    .story-grid{ grid-template-columns:1fr; gap:40px; }
+    .value-grid{ grid-template-columns:repeat(2,1fr); }
+    .value-card:nth-child(2){ border-right:none; }
+    .value-card{ border-bottom:1px solid var(--line-light); }
+    .stats-strip{ grid-template-columns:repeat(2,1fr); }
+    .stat-block:nth-child(2){ border-right:none; }
+    .stat-block{ border-bottom:1px solid var(--line); }
+    .team-grid{ grid-template-columns:repeat(2,1fr); }
+    .foot-grid{ grid-template-columns:1fr 1fr; gap:40px; }
+  }
+  @media (max-width: 720px){
+    .wrap{ padding:0 22px; }
+    nav, .nav-right .btn-outline{ display:none; }
+    .menu-toggle{ display:block; }
+    section{ padding:64px 0; }
+    .page-hero{ padding:140px 0 50px; }
+    .value-grid{ grid-template-columns:1fr; }
+    .value-card{ border-right:none !important; }
+    .stats-strip{ grid-template-columns:1fr 1fr; }
+    .team-grid{ grid-template-columns:1fr 1fr; gap:22px; }
+    .foot-grid{ grid-template-columns:1fr; gap:36px; }
+    .cta-grid{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <a href="index.html" class="logo">Terra <span>&</span> Tide</a>
+    <nav id="siteNav">
+      <ul>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="index.html#process">How it works</a></li>
+        <li><a href="index.html#testimonials">Stories</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a href="contact.html" class="btn btn-outline">Plan my trip</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">About us</div>
+    <h1>We built the agency we wished existed.</h1>
+    <p>Twelve years ago, a string of over-scheduled group tours convinced our founder there had to be a slower way to see a new place. Terra & Tide is that better version — small groups, local guides, and itineraries with room to breathe.</p>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap story-grid">
+    <div class="story-photo reveal">
+      <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80" alt="A trip designer reviewing a paper map and notes on a wooden desk">
+    </div>
+    <div class="story-copy reveal">
+      <div class="eyebrow">How we started</div>
+      <p class="lede">"I'd just come back from a 'highlights of three countries in nine days' tour, and I couldn't remember a single meal. That's the moment Terra & Tide started."</p>
+      <p>That was 2014. Our founder, Elena, spent the next year mapping out a different model — fewer stops, longer stays, and a hard rule that every trip needed at least one guide who actually lived where we were sending people.</p>
+      <p>Twelve years on, the rule hasn't changed. We're still a small team, we still cap every group at twelve travelers, and we still turn down requests to add "one more city" to an itinerary if it means rushing the ones already there.</p>
+      <div class="signature">Elena Voss<span>Founder, Terra & Tide</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="values" id="values">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">What we won't compromise on</div>
+      <h2>Four rules that shape every trip.</h2>
+    </div>
+    <div class="value-grid">
+      <div class="value-card reveal">
+        <span class="mark">Pace</span>
+        <h3>Slow itineraries</h3>
+        <p>Every stop gets at least two nights. We'd rather cut a city than rush one.</p>
+      </div>
+      <div class="value-card reveal">
+        <span class="mark">Guides</span>
+        <h3>Local-led, always</h3>
+        <p>Every group activity is run by a guide who actually lives in that place.</p>
+      </div>
+      <div class="value-card reveal">
+        <span class="mark">Group size</span>
+        <h3>Capped at twelve</h3>
+        <p>Small enough that you'll know everyone's name by day two.</p>
+      </div>
+      <div class="value-card reveal">
+        <span class="mark">Pricing</span>
+        <h3>One number, upfront</h3>
+        <p>What's included is listed on every itinerary page — no surprise add-ons later.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="wrap">
+    <div class="stats-strip">
+      <div class="stat-block reveal"><div class="num">2014</div><div class="label">Year founded</div></div>
+      <div class="stat-block reveal"><div class="num">14</div><div class="label">Countries we operate in</div></div>
+      <div class="stat-block reveal"><div class="num">2,300+</div><div class="label">Travelers guided</div></div>
+      <div class="stat-block reveal"><div class="num">9.6</div><div class="label">Average trip rating / 10</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">The team</div>
+      <h2>The people who'll actually answer your emails.</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-photo"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80" alt="Portrait of Elena Voss"></div>
+        <div class="name">Elena Voss</div>
+        <div class="role">Founder & Itinerary Design</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-photo"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Portrait of Marcus Ibe"></div>
+        <div class="name">Marcus Ibe</div>
+        <div class="role">Partnerships & Local Guides</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-photo"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80" alt="Portrait of Priya Shah"></div>
+        <div class="name">Priya Shah</div>
+        <div class="role">Operations</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-photo"><img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=600&q=80" alt="Portrait of Tomas Reyes"></div>
+        <div class="name">Tomas Reyes</div>
+        <div class="role">Logistics & Safety</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <div class="wrap cta-grid">
+    <h2>Want to talk through a trip with us directly?</h2>
+    <form class="cta-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Sent ✓';">
+      <input type="email" placeholder="you@email.com" required>
+      <button type="submit">Get in touch →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="logo">Terra & Tide</a>
+        <p>A small studio of trip designers building slow, well-paced journeys since 2014.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="index.html#process">How it works</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Popular</h4>
+        <ul>
+          <li><a href="santorini.html">Santorini</a></li>
+          <li><a href="destinations.html">Kyoto</a></li>
+          <li><a href="destinations.html">Patagonia</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>hello@terraandtide.com</li>
+          <li>+1 (415) 555 0148</li>
+          <li>San Francisco, CA</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Terra & Tide Travel Co.</span>
+      <span>Demo project — built for portfolio purposes</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('siteNav');
+  toggle.addEventListener('click', () => {
+    const open = nav.style.display === 'block';
+    nav.style.display = open ? '' : 'block';
+    if(!open){
+      nav.style.position='absolute'; nav.style.top='100%'; nav.style.left='0'; nav.style.right='0';
+      nav.style.background='#F6F1E7'; nav.style.padding='20px 22px'; nav.style.borderTop='1px solid rgba(43,39,35,0.16)';
+      nav.querySelector('ul').style.flexDirection='column'; nav.querySelector('ul').style.gap='16px';
+    }
+  });
+
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('is-visible'); observer.unobserve(e.target); } });
+  }, { threshold:0.15 });
+  document.querySelectorAll('.reveal').forEach(el=> observer.observe(el));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

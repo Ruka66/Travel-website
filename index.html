@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terra & Tide — Curated Journeys to the Far Edges of the Map</title>
+<meta name="description" content="Terra & Tide designs small-group journeys to the world's most striking landscapes — from the cliffs of Santorini to the silence of Patagonia.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#16302E;
+    --cream:#F6F1E7;
+    --sand:#E4D8BE;
+    --terracotta:#C1602E;
+    --gold:#B8923B;
+    --charcoal:#2B2723;
+    --line: rgba(43,39,35,0.16);
+    --line-light: rgba(246,241,231,0.25);
+    --display: 'Fraunces', serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'Space Mono', monospace;
+    --max: 1280px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--cream);
+    color:var(--charcoal);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 40px;
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--terracotta);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:18px; height:1px;
+    background:var(--terracotta);
+    display:inline-block;
+  }
+
+  h1,h2,h3{ font-family:var(--display); font-weight:500; line-height:1.08; color:var(--ink); }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--body);
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:0.02em;
+    padding:14px 26px;
+    border-radius:2px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .btn-solid{ background:var(--terracotta); color:var(--cream); }
+  .btn-solid:hover{ background:#a34f24; transform:translateY(-2px); }
+  .btn-outline{ border-color:var(--line-light); color:inherit; }
+  .btn-outline:hover{ border-color:var(--ink); transform:translateY(-2px); }
+  .btn-outline.on-dark{ border-color:rgba(246,241,231,0.45); color:var(--cream); }
+  .btn-outline.on-dark:hover{ border-color:var(--cream); }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:26px 0;
+    transition:background .35s ease, padding .35s ease, border-color .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  header .wrap{ display:flex; align-items:center; justify-content:space-between; }
+  header.scrolled{
+    background:rgba(246,241,231,0.92);
+    backdrop-filter:blur(8px);
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:var(--display);
+    font-size:21px;
+    font-weight:600;
+    letter-spacing:0.01em;
+    color:var(--cream);
+    transition:color .35s ease;
+  }
+  .logo span{ color:var(--terracotta); font-style:italic; }
+  header.scrolled .logo{ color:var(--ink); }
+
+  nav ul{ display:flex; gap:36px; }
+  nav a{
+    font-size:14px; font-weight:500; color:var(--cream);
+    position:relative; padding-bottom:4px;
+    transition:color .35s ease;
+  }
+  header.scrolled nav a{ color:var(--charcoal); }
+  nav a::after{
+    content:''; position:absolute; left:0; bottom:0;
+    width:0; height:1px; background:currentColor;
+    transition:width .3s ease;
+  }
+  nav a:hover::after{ width:100%; }
+
+  .nav-right{ display:flex; align-items:center; gap:22px; }
+  .menu-toggle{ display:none; background:none; border:none; cursor:pointer; padding:4px; }
+  .menu-toggle span{ display:block; width:24px; height:1px; background:var(--cream); margin:6px 0; transition:background .35s ease; }
+  header.scrolled .menu-toggle span{ background:var(--ink); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    background:linear-gradient(180deg, rgba(22,48,46,0.35) 0%, rgba(22,48,46,0.15) 35%, rgba(15,26,25,0.78) 100%),
+      url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    color:var(--cream);
+    padding-top:140px;
+  }
+  .hero-inner{ padding-bottom:64px; }
+  .hero-tag{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--sand); margin-bottom:22px; opacity:.9;
+  }
+  .hero h1{
+    color:var(--cream);
+    font-size:clamp(46px, 7vw, 96px);
+    max-width:920px;
+    font-weight:500;
+  }
+  .hero h1 em{ font-style:italic; color:var(--sand); font-weight:400; }
+  .hero-sub{
+    max-width:480px; margin-top:26px; font-size:17px; color:rgba(246,241,231,0.82);
+  }
+  .hero-actions{ display:flex; gap:18px; margin-top:38px; flex-wrap:wrap; }
+
+  .coord-strip{
+    border-top:1px solid var(--line-light);
+    margin-top:64px;
+    padding-top:24px;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:30px;
+  }
+  .coord-strip div{ font-family:var(--mono); font-size:12px; color:rgba(246,241,231,0.7); }
+  .coord-strip strong{ display:block; font-family:var(--body); font-size:14px; color:var(--cream); font-weight:600; margin-bottom:6px; }
+
+  /* ---------- Section shells ---------- */
+  section{ padding:120px 0; position:relative; }
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:40px; margin-bottom:64px; flex-wrap:wrap; }
+  .section-head h2{ font-size:clamp(32px,4vw,52px); max-width:560px; margin-top:18px; }
+  .section-head p{ max-width:340px; color:#5b5650; font-size:15px; }
+
+  /* ---------- Philosophy / intro ---------- */
+  .philosophy{ background:var(--ink); color:var(--cream); }
+  .phil-grid{ display:grid; grid-template-columns:1.5fr 1fr; gap:80px; align-items:start; }
+  .phil-grid .eyebrow{ color:var(--gold); }
+  .phil-grid .eyebrow::before{ background:var(--gold); }
+  .phil-quote{
+    font-family:var(--display); font-style:italic; font-weight:400;
+    font-size:clamp(24px,3vw,34px); line-height:1.45; margin-top:24px; color:var(--cream);
+  }
+  .stat-list{ border-top:1px solid var(--line-light); padding-top:28px; }
+  .stat-row{ display:flex; justify-content:space-between; align-items:baseline; padding:18px 0; border-bottom:1px solid var(--line-light); }
+  .stat-row .num{ font-family:var(--display); font-size:34px; color:var(--sand); }
+  .stat-row .label{ font-family:var(--mono); font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(246,241,231,0.65); text-align:right; }
+
+  /* ---------- Destinations ---------- */
+  .dest-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:36px 28px; }
+  .dest-card{ position:relative; display:block; }
+  .dest-photo{
+    position:relative; overflow:hidden; border-radius:2px; aspect-ratio:4/5; background:var(--sand);
+  }
+  .dest-photo img{ width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+  .dest-card:hover .dest-photo img{ transform:scale(1.06); }
+
+  .stamp{
+    position:absolute; top:18px; right:18px;
+    width:74px; height:74px; border-radius:50%;
+    border:1.5px dashed rgba(246,241,231,0.85);
+    display:flex; align-items:center; justify-content:center;
+    transform:rotate(-12deg) scale(0.85);
+    opacity:0; transition:opacity .35s ease, transform .35s ease;
+    color:var(--cream);
+  }
+  .dest-card:hover .stamp{ opacity:1; transform:rotate(-12deg) scale(1); }
+  .stamp span{
+    font-family:var(--mono); font-size:8.5px; letter-spacing:0.08em; text-transform:uppercase;
+    text-align:center; line-height:1.5;
+  }
+
+  .dest-meta{ padding-top:18px; display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
+  .dest-name{ font-size:22px; }
+  .dest-coords{ font-family:var(--mono); font-size:11px; color:var(--terracotta); margin-top:6px; letter-spacing:0.02em; }
+  .dest-price{ text-align:right; font-family:var(--mono); font-size:11px; color:#5b5650; white-space:nowrap; }
+  .dest-price strong{ display:block; font-family:var(--body); font-size:16px; color:var(--ink); font-weight:600; }
+  .dest-teaser{ font-size:14px; color:#5b5650; margin-top:12px; max-width:90%; }
+  .view-all-row{ text-align:center; margin-top:56px; }
+
+  /* ---------- Process ---------- */
+  .process{ background:var(--sand); }
+  .process-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; }
+  .process-step{ padding:0 28px; position:relative; }
+  .process-step:not(:first-child){ border-left:1px solid var(--line); }
+  .process-step .idx{ font-family:var(--mono); font-size:13px; color:var(--terracotta); margin-bottom:18px; display:block; }
+  .process-step h3{ font-size:21px; margin-bottom:12px; }
+  .process-step p{ font-size:14px; color:#5b5650; }
+
+  /* ---------- Testimonials ---------- */
+  .testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+  .testi-card{ background:var(--cream); border:1px solid var(--line); padding:34px 30px; border-radius:2px; }
+  .testi-card p.quote{ font-family:var(--display); font-style:italic; font-size:18px; line-height:1.5; color:var(--ink); margin-bottom:22px; }
+  .testi-who{ display:flex; justify-content:space-between; align-items:baseline; font-family:var(--mono); font-size:11.5px; color:#5b5650; border-top:1px solid var(--line); padding-top:14px; }
+  .testi-who strong{ font-family:var(--body); font-size:14px; color:var(--charcoal); display:block; margin-bottom:4px; font-weight:600; }
+
+  /* ---------- CTA band ---------- */
+  .cta-band{ background:var(--terracotta); color:var(--cream); }
+  .cta-grid{ display:flex; justify-content:space-between; align-items:center; gap:40px; flex-wrap:wrap; }
+  .cta-grid h2{ color:var(--cream); font-size:clamp(28px,3.6vw,44px); max-width:540px; }
+  .cta-form{ display:flex; gap:0; max-width:420px; width:100%; border-bottom:1px solid rgba(246,241,231,0.6); }
+  .cta-form input{
+    flex:1; background:none; border:none; outline:none; color:var(--cream);
+    font-family:var(--body); font-size:15px; padding:14px 4px;
+  }
+  .cta-form input::placeholder{ color:rgba(246,241,231,0.65); }
+  .cta-form button{ background:none; border:none; color:var(--cream); font-family:var(--mono); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; padding:14px 4px; }
+
+  /* ---------- Footer ---------- */
+  footer{ background:var(--ink); color:rgba(246,241,231,0.78); padding:90px 0 30px; }
+  .foot-grid{ display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:50px; padding-bottom:60px; border-bottom:1px solid var(--line-light); }
+  .foot-brand .logo{ color:var(--cream); margin-bottom:18px; display:inline-block; }
+  .foot-brand p{ max-width:280px; font-size:14px; }
+  footer h4{ font-family:var(--mono); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--sand); margin-bottom:20px; }
+  footer ul li{ margin-bottom:11px; font-size:14px; }
+  footer ul li a:hover{ color:var(--cream); }
+  .foot-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:26px; font-family:var(--mono); font-size:11.5px; color:rgba(246,241,231,0.5); flex-wrap:wrap; gap:14px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px){
+    .phil-grid{ grid-template-columns:1fr; gap:50px; }
+    .dest-grid{ grid-template-columns:repeat(2,1fr); }
+    .process-grid{ grid-template-columns:repeat(2,1fr); gap:40px 0; }
+    .process-step:nth-child(3){ border-left:1px solid var(--line); }
+    .process-step:nth-child(odd){ border-left:none; }
+    .testi-grid{ grid-template-columns:1fr; }
+    .foot-grid{ grid-template-columns:1fr 1fr; gap:40px; }
+  }
+  @media (max-width: 720px){
+    .wrap{ padding:0 22px; }
+    nav, .nav-right .btn-outline{ display:none; }
+    .menu-toggle{ display:block; }
+    section{ padding:80px 0; }
+    .coord-strip{ grid-template-columns:1fr; gap:18px; }
+    .dest-grid{ grid-template-columns:1fr; }
+    .process-grid{ grid-template-columns:1fr; }
+    .process-step{ border-left:none !important; padding:0; border-top:1px solid var(--line); padding-top:24px; }
+    .process-step:first-child{ border-top:none; padding-top:0; }
+    .foot-grid{ grid-template-columns:1fr; gap:36px; }
+    .cta-grid{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <a href="index.html" class="logo">Terra <span>&</span> Tide</a>
+    <nav id="siteNav">
+      <ul>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#testimonials">Stories</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a href="contact.html" class="btn btn-outline on-dark">Plan my trip</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div class="hero-tag">Small-group journeys · est. 2014</div>
+    <h1>Go where the map<br><em>runs out of names.</em></h1>
+    <p class="hero-sub">We design slow, considered trips to the world's most striking landscapes — led by local guides, capped at twelve travelers, never rushed.</p>
+    <div class="hero-actions">
+      <a href="destinations.html" class="btn btn-solid">View destinations</a>
+      <a href="#process" class="btn btn-outline on-dark">How it works</a>
+    </div>
+    <div class="coord-strip">
+      <div><strong>Santorini, Greece</strong>36.3932° N, 25.4615° E</div>
+      <div><strong>Kyoto, Japan</strong>35.0116° N, 135.7681° E</div>
+      <div><strong>Torres del Paine</strong>51.0000° S, 73.0000° W</div>
+    </div>
+  </div>
+</section>
+
+<section class="philosophy">
+  <div class="wrap phil-grid">
+    <div class="reveal">
+      <div class="eyebrow">Our philosophy</div>
+      <p class="phil-quote">"A trip should leave you slightly more curious about the world than it found you — not just photographed it."</p>
+    </div>
+    <div class="reveal">
+      <div class="stat-list">
+        <div class="stat-row"><span class="num">14</span><span class="label">Countries we operate in</span></div>
+        <div class="stat-row"><span class="num">2,300+</span><span class="label">Travelers guided since 2014</span></div>
+        <div class="stat-row"><span class="num">12</span><span class="label">Max travelers per group</span></div>
+        <div class="stat-row"><span class="num">9.6</span><span class="label">Average trip rating / 10</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="destinations">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Featured journeys</div>
+        <h2>Six places worth the long flight.</h2>
+      </div>
+      <p>Every itinerary on this page is built around one landscape, one season, and one guide who actually lives there.</p>
+    </div>
+
+    <div class="dest-grid">
+
+      <a href="santorini.html" class="dest-card reveal">
+        <div class="dest-photo">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80" alt="Whitewashed clifftop village of Santorini at dusk">
+          <div class="stamp"><span>Departures<br>Year&nbsp;Round</span></div>
+        </div>
+        <div class="dest-meta">
+          <div>
+            <div class="dest-name">Santorini</div>
+            <div class="dest-coords">36.3932° N, 25.4615° E</div>
+          </div>
+          <div class="dest-price">from<strong>$2,450</strong></div>
+        </div>
+        <p class="dest-teaser">Caldera-view villas, sunset sails, and a wine route along the volcanic ridge.</p>
+      </a>
+
+      <div class="dest-card reveal">
+        <div class="dest-photo">
+          <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80" alt="Quiet stone path through a Kyoto bamboo grove">
+          <div class="stamp"><span>Departures<br>Mar &amp; Nov</span></div>
+        </div>
+        <div class="dest-meta">
+          <div>
+            <div class="dest-name">Kyoto</div>
+            <div class="dest-coords">35.0116° N, 135.7681° E</div>
+          </div>
+          <div class="dest-price">from<strong>$3,180</strong></div>
+        </div>
+        <p class="dest-teaser">Temple gardens, tea ceremonies, and back-street kaiseki with a local food writer.</p>
+      </div>
+
+      <div class="dest-card reveal">
+        <div class="dest-photo">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Jagged granite peaks of Torres del Paine in Patagonia">
+          <div class="stamp"><span>Departures<br>Oct&nbsp;–&nbsp;Mar</span></div>
+        </div>
+        <div class="dest-meta">
+          <div>
+            <div class="dest-name">Patagonia</div>
+            <div class="dest-coords">51.0000° S, 73.0000° W</div>
+          </div>
+          <div class="dest-price">from<strong>$4,050</strong></div>
+        </div>
+        <p class="dest-teaser">Glacier treks and wind-scoured plains, led by a third-generation estancia guide.</p>
+      </div>
+
+      <div class="dest-card reveal">
+        <div class="dest-photo">
+          <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=900&q=80" alt="Terracotta rooftops and market stalls of Marrakech">
+          <div class="stamp"><span>Departures<br>Year&nbsp;Round</span></div>
+        </div>
+        <div class="dest-meta">
+          <div>
+            <div class="dest-name">Marrakech</div>
+            <div class="dest-coords">31.6295° N, 7.9811° W</div>
+          </div>
+          <div class="dest-price">from<strong>$1,890</strong></div>
+        </div>
+        <p class="dest-teaser">Riad courtyards, spice-souk wandering, and a sunrise ride into the Agafay desert.</p>
+      </div>
+
+      <div class="dest-card reveal">
+        <div class="dest-photo">
+          <img src="https://images.unsplash.com/photo-1609825488888-3a766db05542?auto=format&fit=crop&w=900&q=80" alt="Turquoise glacial lake and pine forest in Banff National Park">
+          <div class="stamp"><span>Departures<br>Jun&nbsp;–&nbsp;Sep</span></div>
+        </div>
+        <div class="dest-meta">
+          <div>
+            <div class="dest-name">Banff</div>
+            <div class="dest-coords">51.4968° N, 115.9281° W</div>
+          </div>
+          <div class="dest-price">from<strong>$2,720</strong></div>
+        </div>
+        <p class="dest-teaser">Turquoise lakes, ridgeline hikes, and lodge evenings under genuinely dark skies.</p>
+      </div>
+
+      <div class="dest-card reveal">
+        <div class="dest-photo">
+          <img src="https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?auto=format&fit=crop&w=900&q=80" alt="Pastel cliffside villages above the sea on the Amalfi Coast">
+          <div class="stamp"><span>Departures<br>May&nbsp;–&nbsp;Sep</span></div>
+        </div>
+        <div class="dest-meta">
+          <div>
+            <div class="dest-name">Amalfi Coast</div>
+            <div class="dest-coords">40.6340° N, 14.6027° E</div>
+          </div>
+          <div class="dest-price">from<strong>$3,420</strong></div>
+        </div>
+        <p class="dest-teaser">Lemon-grove lunches, boat days to Capri, and switchback walks above the sea.</p>
+      </div>
+
+    </div>
+
+    <div class="view-all-row reveal">
+      <a href="destinations.html" class="btn btn-outline">View all destinations →</a>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">How a trip comes together</div>
+        <h2>Four steps, six weeks before you board.</h2>
+      </div>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <span class="idx">01 — Consult</span>
+        <h3>A real conversation</h3>
+        <p>A 30-minute call about pace, budget, and what "rest" actually means to you.</p>
+      </div>
+      <div class="process-step reveal">
+        <span class="idx">02 — Curate</span>
+        <h3>A draft itinerary</h3>
+        <p>Day-by-day plan built with our on-the-ground guide, sent within 5 business days.</p>
+      </div>
+      <div class="process-step reveal">
+        <span class="idx">03 — Refine</span>
+        <h3>Two rounds of edits</h3>
+        <p>We adjust pacing, swap stays, and lock logistics until it feels right.</p>
+      </div>
+      <div class="process-step reveal">
+        <span class="idx">04 — Travel</span>
+        <h3>We stay on call</h3>
+        <p>A direct line to your guide and our team for the full length of the trip.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">From recent travelers</div>
+        <h2>What people say when they land back home.</h2>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <p class="quote">"They built the Patagonia trip around our pace, not a checklist. Best ten days we've had together."</p>
+        <div class="testi-who"><div><strong>Helen R.</strong>Torres del Paine, 2025</div><span>★★★★★</span></div>
+      </div>
+      <div class="testi-card reveal">
+        <p class="quote">"Our Kyoto guide knew which gardens to skip in the rain. That kind of judgment is worth paying for."</p>
+        <div class="testi-who"><div><strong>Marcus T.</strong>Kyoto, 2025</div><span>★★★★★</span></div>
+      </div>
+      <div class="testi-card reveal">
+        <p class="quote">"Twelve travelers, max. You actually get to know the guide and the place — not just the itinerary."</p>
+        <div class="testi-who"><div><strong>Priya N.</strong>Marrakech, 2024</div><span>★★★★★</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <div class="wrap cta-grid">
+    <h2>Tell us where, we'll handle the rest of the map.</h2>
+    <form class="cta-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Sent ✓';">
+      <input type="email" placeholder="you@email.com" required>
+      <button type="submit">Get in touch →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="logo">Terra & Tide</a>
+        <p>A small studio of trip designers building slow, well-paced journeys since 2014.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#process">How it works</a></li>
+          <li><a href="#testimonials">Traveler stories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Destinations</h4>
+        <ul>
+          <li><a href="santorini.html">Santorini</a></li>
+          <li><a href="destinations.html">Kyoto</a></li>
+          <li><a href="destinations.html">Patagonia</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>hello@terraandtide.com</li>
+          <li>+1 (415) 555 0148</li>
+          <li>San Francisco, CA</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Terra & Tide Travel Co.</span>
+      <span>Ego TECHworld projects</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky header state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile nav toggle
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('siteNav');
+  toggle.addEventListener('click', () => {
+    const open = nav.style.display === 'block';
+    nav.style.display = open ? '' : 'block';
+    if(!open){
+      nav.style.position='absolute'; nav.style.top='100%'; nav.style.left='0'; nav.style.right='0';
+      nav.style.background='#F6F1E7'; nav.style.padding='20px 22px'; nav.style.borderTop='1px solid rgba(43,39,35,0.16)';
+      nav.querySelector('ul').style.flexDirection='column'; nav.querySelector('ul').style.gap='16px';
+      nav.querySelectorAll('a').forEach(a=> a.style.color='#2B2723');
+    }
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('is-visible'); observer.unobserve(e.target); } });
+  }, { threshold:0.15 });
+  document.querySelectorAll('.reveal').forEach(el=> observer.observe(el));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
